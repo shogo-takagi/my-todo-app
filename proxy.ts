@@ -36,11 +36,15 @@ export async function proxy(request: NextRequest) {
   const isAuthRoute = path === '/login' || path === '/signup'
 
   if (!isAuthRoute && !user) {
-    return NextResponse.redirect(new URL('/login', request.url))
+    const response = NextResponse.redirect(new URL('/login', request.url))
+    supabaseResponse.cookies.getAll().forEach(({ name, value }) => response.cookies.set(name, value))
+    return response
   }
 
   if (isAuthRoute && user) {
-    return NextResponse.redirect(new URL('/', request.url))
+    const response = NextResponse.redirect(new URL('/', request.url))
+    supabaseResponse.cookies.getAll().forEach(({ name, value }) => response.cookies.set(name, value))
+    return response
   }
 
   return supabaseResponse

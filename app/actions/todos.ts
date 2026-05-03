@@ -53,8 +53,9 @@ export async function deleteTodo(id: string) {
   const { data: { user } } = await supabase.auth.getUser()
   if (!user) throw new Error('Unauthorized')
 
-  const { error } = await supabase.from('todos').delete().eq('id', id).eq('user_id', user.id)
+  const { data, error } = await supabase.from('todos').delete().eq('id', id).eq('user_id', user.id).select('id')
   if (error) throw new Error('TODO の削除に失敗しました')
+  if (!data || data.length === 0) throw new Error('TODO の削除に失敗しました')
 
   refresh()
 }
