@@ -19,7 +19,7 @@ export async function addTodo(formData: FormData) {
   if (!title) return
 
   const { error } = await supabase.from('todos').insert({ title, user_id: user.id })
-  if (error) throw new Error(error.message)
+  if (error) throw new Error('TODO の追加に失敗しました')
 
   refresh()
 }
@@ -43,7 +43,7 @@ export async function toggleTodo(id: string) {
     .update({ is_completed: !todo.is_completed })
     .eq('id', id)
     .eq('user_id', user.id)
-  if (error) throw new Error(error.message)
+  if (error) throw new Error('TODO の更新に失敗しました')
 
   refresh()
 }
@@ -54,7 +54,7 @@ export async function deleteTodo(id: string) {
   if (!user) throw new Error('Unauthorized')
 
   const { error } = await supabase.from('todos').delete().eq('id', id).eq('user_id', user.id)
-  if (error) throw new Error(error.message)
+  if (error) throw new Error('TODO の削除に失敗しました')
 
   refresh()
 }

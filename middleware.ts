@@ -33,10 +33,9 @@ export async function middleware(request: NextRequest) {
   const { data: { user } } = await supabase.auth.getUser()
 
   const path = request.nextUrl.pathname
-  const isProtectedRoute = path === '/'
   const isAuthRoute = path === '/login' || path === '/signup'
 
-  if (isProtectedRoute && !user) {
+  if (!isAuthRoute && !user) {
     return NextResponse.redirect(new URL('/login', request.url))
   }
 
